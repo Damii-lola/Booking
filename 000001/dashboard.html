@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Bookings Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fg:#0a0a0a;--mut:#737373;--line:#e5e5e5;--soft:#f6f6f6}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#fff;color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.5}
+button,input{font:inherit;color:inherit}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:18px;letter-spacing:.012em}.logo small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.btn{padding:11px 20px;border-radius:999px;border:1.5px solid var(--fg);background:var(--fg);color:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
+.btn:hover{opacity:.85}.btn.g{background:#fff;color:var(--fg);border-color:var(--line)}.btn.g:hover{border-color:var(--fg)}
+.acts{display:flex;gap:8px}
+.login{max-width:380px;margin:90px auto;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:0 30px 60px -30px rgba(0,0,0,.18)}
+.login h1{font-size:26px;letter-spacing:-.03em;margin-bottom:6px}.login p{color:var(--mut);font-size:14px;margin-bottom:22px}
+.f{margin-bottom:14px}.f label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.f input{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);outline:none}
+.f input:focus{border-color:var(--fg);background:#fff}
+.login .btn{width:100%;padding:15px}
+.err{color:#e11d48;font-size:13px;font-weight:600;margin-top:12px;min-height:18px}
+.head{display:flex;justify-content:space-between;align-items:baseline;padding:30px 0 16px}
+.head h2{font-size:28px;letter-spacing:-.03em}.head span{color:var(--mut);font-size:14px;font-weight:600}
+.row{display:grid;grid-template-columns:110px 1.3fr 1.4fr 1fr 110px;gap:16px;align-items:center;width:100%;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;margin-bottom:10px;transition:.2s;font-size:14px}
+.row:hover{border-color:var(--fg);transform:translateY(-1px);box-shadow:0 14px 26px -18px rgba(0,0,0,.35)}
+.row b{display:block}.row small{color:var(--mut);font-size:12.5px;display:block}
+.ref{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:13px}
+.hd{border:0;background:none;cursor:default;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700;padding:0 18px 6px}.hd:hover{transform:none;box-shadow:none}
+.empty{text-align:center;color:var(--mut);padding:80px 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;justify-content:flex-end;z-index:9}
+.ov.on{display:flex}
+.panel{background:#fff;width:min(520px,100%);height:100%;overflow:auto;padding:28px;animation:sl .25s ease}
+@keyframes sl{from{transform:translateX(30px);opacity:0}}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}
+.ph h3{font-size:24px;letter-spacing:-.03em;line-height:1.2}.x{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;cursor:pointer;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.chips a{padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:var(--fg);text-decoration:none}.chips a:hover{border-color:var(--fg)}
+.sec{border:1.5px solid var(--line);border-radius:16px;padding:4px 18px 8px;margin-top:14px}
+.sec h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 0 4px}
+.rk{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.rk:last-child{border:0}
+.rk span:first-child{color:var(--mut);flex:none;max-width:45%}.rk span:last-child{font-weight:600;text-align:right}
+@media(max-width:760px){.row{grid-template-columns:1fr 1fr}.hd{display:none}.row>*:nth-child(1){grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><div class="logo"><small>Bookings</small><span id="co"></span></div><div class="acts" id="acts"></div></div>
+  <div id="app"></div>
+</div>
+<div class="ov" id="ov" onclick="if(event.target===this)closeB()"><div class="panel" id="panel"></div></div>
+
+<script>
+/* ═══ SETTINGS: from Supabase → Project Settings ═══ */
+const SUPABASE_URL = 'https://qvnkfllktjmbsurykqbq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_UQ0QYrcrLot-A8oict2G3g_S9BlIzyB';   // the publishable key (sb_publishable_…)
+
+/* ═══ DASHBOARD LOGIN: change these to whatever you like ═══ */
+const COMPANY_NAME = 'Your Cleaning Co.';
+const DASH_USER = 'admin';
+const DASH_PASS = 'admin';
+
+let rows = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const fd = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' }) : '';
+const fdt = t => new Date(t).toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' });
+
+function loginView(msg) {
+  $('acts').innerHTML = '';
+  $('app').innerHTML = `<div class="login"><h1>Sign in</h1><p>Bookings are private. Sign in to view them.</p>
+    <div class="f"><label>Username</label><input id="em" type="text" autocomplete="username"></div>
+    <div class="f"><label>Password</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></div>
+    <button class="btn" onclick="login()">Sign in</button><div class="err" id="err">${esc(msg || '')}</div></div>`;
+}
+function login() {
+  if ($('em').value.trim() === DASH_USER && $('pw').value === DASH_PASS) { sessionStorage.setItem('in', '1'); load(); }
+  else $('err').textContent = 'Wrong username or password.';
+}
+function logout() { sessionStorage.removeItem('in'); rows = []; loginView(); }
+
+async function load() {
+  $('acts').innerHTML = '<button class="btn g" onclick="load()">Refresh</button><button class="btn g" onclick="logout()">Sign out</button>';
+  $('app').innerHTML = '<div class="empty">Loading bookings…</div>';
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/bookings?select=*&order=created_at.desc&limit=500', { headers: { apikey: SUPABASE_KEY } });
+    if (!r.ok) throw 0;
+    rows = await r.json(); list();
+  } catch { $('app').innerHTML = '<div class="empty">Couldn’t load bookings. Check your settings and try Refresh.</div>'; }
+}
+
+function list() {
+  $('app').innerHTML = `<div class="head"><h2>All bookings</h2><span>${rows.length} total</span></div>` + (rows.length
+    ? `<div class="row hd"><span>Reference</span><span>Customer</span><span>Service</span><span>Appointment</span><span>Booked</span></div>` +
+      rows.map((b, i) => `<button class="row" onclick="openB(${i})"><span class="ref">${esc(b.ref)}</span><span><b>${esc(b.name)}</b><small>${esc(b.phone)}</small></span><span><b>${esc(b.clean_type)}</b><small>${esc(b.space)}</small></span><span><b>${fd(b.booking_date).replace(/, \d{4}$/, '')}</b><small>${esc(b.start_time)}</small></span><span><small>${fdt(b.created_at)}</small></span></button>`).join('')
+    : '<div class="empty">No bookings yet. New ones will appear here.</div>');
+}
+
+function openB(i) {
+  const b = rows[i];
+  $('panel').innerHTML = `<div class="ph"><div><div class="ref" style="color:var(--mut)">${esc(b.ref)}</div><h3>${esc(b.name)}</h3></div><button class="x" onclick="closeB()" aria-label="Close">×</button></div>
+    <div class="chips"><a href="tel:${esc(b.phone)}">Call</a><a href="mailto:${esc(b.email)}">Email</a></div>
+    <div class="sec"><h4>Overview</h4>${[['Service', b.clean_type], ['Space', b.space], ['Date', fd(b.booking_date)], ['Start time', b.start_time], ['Frequency', b.frequency], ['Address', b.address], ['Booked on', fdt(b.created_at)]].filter(x => x[1]).map(([k, v]) => `<div class="rk"><span>${k}</span><span>${esc(v)}</span></div>`).join('')}</div>
+    ${(b.sections || []).map(s => `<div class="sec"><h4>${esc(s.title)}</h4>${(s.rows || []).map(([k, v]) => `<div class="rk"><span>${esc(k)}</span><span>${esc(v).replace(/\n/g, '<br>')}</span></div>`).join('')}</div>`).join('')}`;
+  $('ov').classList.add('on');
+}
+function closeB() { $('ov').classList.remove('on'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeB(); });
+
+$('co').textContent = COMPANY_NAME;
+document.title = 'Bookings · ' + COMPANY_NAME;
+sessionStorage.getItem('in') ? load() : loginView();
+</script>
+</body>
+</html>
