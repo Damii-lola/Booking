@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Book Your Cleaning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--fg:#0a0a0a;--mut:#737373;--line:#e5e5e5;--soft:#f6f6f6;--r:16px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.55;position:relative}
+body::before{content:"";position:absolute;inset:0 0 auto;height:720px;background:radial-gradient(#d4d4d4 1px,transparent 1.2px) 0 0/22px 22px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);z-index:-1}
+button,input,textarea{font:inherit;color:inherit}
+svg{flex:none}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;letter-spacing:.012em;text-rendering:geometricPrecision}.logo span{white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--fg);color:#fff;display:grid;place-items:center}
+.pill{font-size:12px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;display:flex;gap:7px;align-items:center}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--fg);animation:pl 2s infinite}
+@keyframes pl{50%{opacity:.25}}
+.hero{text-align:center;padding:54px 0 40px}
+.eyebrow{display:inline-block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:var(--mut);margin-bottom:20px}
+h1{font-size:clamp(46px,9vw,104px);font-weight:900;letter-spacing:-.055em;line-height:.95}
+h1 span{display:block;font-weight:800;letter-spacing:-.035em;-webkit-text-stroke:1.6px var(--fg);color:transparent;paint-order:stroke fill}
+.hero p{color:var(--mut);max-width:520px;margin:24px auto 30px;font-size:17px}
+.cta{display:inline-flex;gap:10px;align-items:center;padding:17px 30px;border-radius:999px;background:var(--fg);color:#fff;text-decoration:none;font-weight:700;transition:.25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+.feat{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:38px}
+.feat div{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:600}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start;padding-top:30px;scroll-margin-top:10px}
+.card{border:1px solid var(--line);border-radius:26px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 30px 60px -30px rgba(0,0,0,.18)}
+.main{padding:0;overflow:hidden}
+.head{padding:26px 34px;background:var(--fg);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prog{display:flex;align-items:center;flex:1;min-width:0}
+.st{display:flex;align-items:center;gap:9px;background:none;border:0;color:#a3a3a3;font-size:12px;font-weight:600;cursor:default;white-space:nowrap}
+.st b{width:28px;height:28px;border-radius:50%;border:1.5px solid #525252;display:grid;place-items:center;font-size:12px;transition:.3s}
+.st.cur{color:#fff}.st.cur b{background:#fff;color:#000;border-color:#fff}
+.st.ok{color:#fff;cursor:pointer}.st.ok b{background:#404040;border-color:#404040}
+.bar{flex:1;height:1.5px;background:#404040;margin:0 10px;min-width:8px}
+.bar.on{background:#fff}
+.body{padding:36px 34px 34px}
+.stage{animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font-size:30px;letter-spacing:-.03em;font-weight:800;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.opt{display:flex;gap:16px;align-items:center;width:100%;text-align:left;padding:18px 20px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer;margin-bottom:12px;transition:.2s;position:relative}
+.opt:hover{border-color:#a3a3a3;transform:translateY(-1px)}
+.opt.sel{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg),0 14px 28px -16px rgba(0,0,0,.4)}
+.ico{width:50px;height:50px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none;transition:.2s}
+.sel .ico{background:var(--fg);color:#fff}
+.opt b{display:block;font-size:16px}.opt .d{font-size:13px;color:var(--mut)}
+.fl{flex:1}
+.tag{position:absolute;top:-10px;right:16px;background:var(--fg);color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:999px}
+.rad{width:22px;height:22px;border-radius:50%;border:1.5px solid #a3a3a3;display:grid;place-items:center;flex:none;transition:.2s}
+.sel .rad{background:var(--fg);border-color:var(--fg);color:#fff}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:30px 0 12px;display:block}
+.cnt{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:12px}
+.cnt>span{display:flex;gap:14px;align-items:center;font-weight:700}
+.cnt div{display:flex;align-items:center;gap:18px}
+.cnt button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:20px;transition:.2s}
+.cnt button:hover{background:var(--fg);color:#fff;border-color:var(--fg)}
+.cnt output{min-width:22px;text-align:center;font-weight:800;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .opt{margin:0;padding:13px 15px;gap:12px}
+.grid .ico{width:34px;height:34px;border-radius:10px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button{padding:14px 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-size:13px;font-weight:700;transition:.2s}
+.seg button:hover{border-color:#a3a3a3}
+.seg button.sel{background:var(--fg);color:#fff;border-color:var(--fg)}
+.dates{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.dates button{flex:none;width:72px;padding:13px 0;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;transition:.2s;text-align:center}
+.dates button:hover{border-color:#a3a3a3}
+.dates small{display:block;font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.dates strong{font-size:24px;display:block;line-height:1.25;letter-spacing:-.02em}
+.dates button.sel{background:var(--fg);color:#fff;border-color:var(--fg)}.dates button.sel small{color:#d4d4d4}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.slots button{padding:15px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:700;font-size:14px;transition:.2s;display:flex;gap:8px;justify-content:center;align-items:center}
+.slots button:hover{border-color:#a3a3a3}
+.slots button.sel{background:var(--fg);color:#fff;border-color:var(--fg)}
+.f{margin-bottom:16px}
+.f label{font-size:12px;font-weight:700;color:var(--mut);display:block;margin-bottom:7px}
+.f input,.f textarea{width:100%;padding:15px 17px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);outline:none;transition:.2s}
+.f input:focus,.f textarea:focus{border-color:var(--fg);background:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.07)}
+.f.bad input{border-color:#e11d48;background:#fff1f2}
+.f textarea{resize:vertical;min-height:90px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hp{position:absolute;left:-9999px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:34px}
+.btn{padding:17px 30px;border-radius:999px;border:1.5px solid var(--fg);background:var(--fg);color:#fff;font-weight:700;cursor:pointer;transition:.2s;font-size:15px;display:inline-flex;gap:9px;align-items:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(0,0,0,.5)}
+.btn.ghost{background:#fff;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--fg);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.err{color:#e11d48;font-size:13px;font-weight:600;margin-top:16px;min-height:18px}
+aside .card{position:sticky;top:18px;overflow:hidden}
+.rh{padding:22px 26px;border-bottom:1.5px dashed var(--line);display:flex;justify-content:space-between;align-items:center}
+.rh b{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.rh span{font-size:11px;color:var(--mut);font-weight:600}
+.rb{padding:8px 26px 22px}
+.ln{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ln:last-child{border:0}
+.ln svg{margin-top:2px;color:var(--mut)}
+.ln small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.ln span{font-weight:600}
+.ln button{margin-left:auto;background:none;border:0;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--mut)}
+.note{margin:0 26px 24px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:12.5px;color:var(--mut);display:flex;gap:10px}
+.done{text-align:center;padding:14px 0}
+.tick{width:84px;height:84px;border-radius:50%;background:var(--fg);color:#fff;display:grid;place-items:center;margin:0 auto 24px;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+.ref{display:inline-block;margin:14px 0 26px;padding:12px 24px;border:1.5px dashed var(--mut);border-radius:12px;font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:.14em;font-size:18px}
+.next{text-align:left;max-width:380px;margin:0 auto 30px}
+.next div{display:flex;gap:14px;padding:11px 0;font-size:14px}
+.next b{width:26px;height:26px;border-radius:50%;background:var(--fg);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+section.how{padding:96px 0 30px;text-align:center}
+section.how h3,.faq h3{font-size:clamp(30px,5vw,48px);font-weight:900;letter-spacing:-.04em;margin-bottom:46px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.col{border:1px solid var(--line);border-radius:22px;padding:30px;text-align:left;background:#fff;transition:.25s}
+.col:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(0,0,0,.25)}
+.col .n{font-size:54px;font-weight:900;letter-spacing:-.05em;-webkit-text-stroke:1.5px var(--fg);color:transparent;line-height:1}
+.col b{display:block;margin:14px 0 6px;font-size:18px}.col p{color:var(--mut);font-size:14px}
+.faq{padding:70px 0 40px;max-width:760px;margin:0 auto}
+.faq h3{text-align:center}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:12px;font-size:14.5px}
+footer{margin-top:50px;background:var(--fg);color:#fff;padding:44px 0;text-align:center}
+footer b{font-size:21px;font-weight:700;letter-spacing:.012em;text-rendering:geometricPrecision}footer p{color:#a3a3a3;font-size:13px;margin-top:8px}
+@media(max-width:940px){.layout{grid-template-columns:1fr}aside .card{position:static}.cols{grid-template-columns:1fr}.head{padding:20px}.st span{display:none}.body{padding:28px 20px}.two{grid-template-columns:1fr}.pill{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1 span{-webkit-text-stroke:1.3px var(--fg)}}
+.f{position:relative}
+.sug{position:absolute;left:0;right:0;top:100%;background:#fff;border:1.5px solid var(--fg);border-radius:14px;margin-top:6px;z-index:5;overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.sug button{display:block;width:100%;text-align:left;padding:12px 15px;border:0;border-bottom:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}
+.sug button:hover{background:var(--soft)}
+.map{height:210px;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);margin:0 0 16px}.map iframe{width:100%;height:100%;border:0;filter:grayscale(1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 15px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.chip:hover{border-color:#a3a3a3}.chip.sel{background:var(--fg);color:#fff;border-color:var(--fg)}
+.dur{display:flex;gap:14px;align-items:center;padding:16px 20px;border-radius:16px;background:var(--fg);color:#fff;margin-top:26px;font-weight:700;font-size:18px}.dur small{display:block;color:#a3a3a3;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.cal{border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.calh{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:10px}
+.calh button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}.calh button:disabled{opacity:.3;cursor:default}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cg small{font-size:10px;color:var(--mut);font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 0}
+.cg button{aspect-ratio:1;border:0;border-radius:12px;background:none;font-weight:600;cursor:pointer;position:relative;transition:.15s}
+.cg button:hover:not(:disabled){background:var(--soft)}
+.cg button:disabled{color:#d4d4d4;cursor:not-allowed;text-decoration:line-through}
+.cg button.sel{background:var(--fg);color:#fff}
+.cg button.lim::after{content:"";position:absolute;bottom:6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.leg{font-size:12px;color:var(--mut);margin-top:12px}
+.slots small{display:block;font-weight:500;color:var(--mut);font-size:11px;margin-top:2px}.slots button.sel small{color:#d4d4d4}
+.sec{border:1.5px solid var(--line);border-radius:16px;padding:4px 20px 8px;margin-bottom:12px}
+.sec h4{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 0 4px}.sec h4 button{background:none;border:0;font-weight:700;text-decoration:underline;cursor:pointer;font-size:12px;color:var(--mut)}
+.rk{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.rk:last-child{border:0}.rk span:first-child{color:var(--mut)}.rk span:last-child{font-weight:600;text-align:right}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.slots button:disabled{opacity:.4;cursor:not-allowed;background:var(--soft)}
+</style>
+</head>
+<body>
+<div class="w">
+  <nav><div class="logo"><i id="mark"></i><span id="brand"></span></div><div class="pill"><b></b>Now booking this week</div></nav>
+  <header class="hero">
+    <span class="eyebrow">Professional cleaning, made effortless</span>
+    <h1>Book Your <span>Cleaning</span></h1>
+    <p>Any space. Anywhere. Takes about 2 minutes.</p>
+    <a class="cta" href="#book" id="cta">Book a Cleaning</a>
+    <div class="feat" id="feat"></div>
+  </header>
+
+  <div class="layout" id="book">
+    <main class="card main">
+      <div class="head"><div class="prog" id="prog"></div></div>
+      <div class="body">
+        <div class="stage" id="stage"></div>
+        <div class="err" id="err"></div>
+        <div class="nav" id="nav"></div>
+      </div>
+    </main>
+    <aside>
+      <div class="card">
+        <div class="rh"><b>Your booking</b><span id="stepof"></span></div>
+        <div class="rb" id="sum"></div>
+        <div class="note" id="note"></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="how">
+    <h3>How it works</h3>
+    <div class="cols" id="how"></div>
+  </section>
+  <section class="faq"><h3>Questions, answered</h3><div id="faq"></div></section>
+</div>
+<footer><b id="fname"></b><p id="fcopy"></p></footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   SETTINGS: edit this block
+   ═══════════════════════════════════════════════════════════ */
+const API_URL        = 'https://YOUR-SERVICE.onrender.com'; // your Render backend (no trailing slash)
+const RECEIVER_EMAIL = 'bookings@yourcompany.com';          // where bookings are emailed
+const COMPANY_NAME   = 'Your Cleaning Co.';
+const SUPABASE_URL   = 'https://YOUR-PROJECT.supabase.co'; // saves each booking for your /dashboard
+const SUPABASE_KEY   = 'YOUR_PUBLISHABLE_KEY';             // publishable key (sb_publishable_…)
+
+const TRUST  = [['shield', 'Insured & vetted'], ['drop', 'Supplies included'], ['redo', 'Free rescheduling']]; // [icon, text]
+const HOW    = [['Choose', 'Pick the service, add extras and tell us about your space.'], ['Schedule', 'Select a date and arrival time that suits you.'], ['Relax', 'Our team arrives, cleans, and leaves your space spotless.']];
+const FAQS   = [['What’s included in a clean?', 'Every booking covers the essentials for your chosen service. Add-ons are available for anything extra.'], ['Do I need to be home?', 'Not necessarily. Leave access instructions in the booking and we’ll take care of it.'], ['Can I reschedule?', 'Yes. Just reply to your confirmation or contact us and we’ll find a new time.'], ['How do I get a price?', 'Our team reviews your request and confirms the details and price with you before your visit.']];
+
+/* icons (24px outline) */
+const P = { home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>', spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>', box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>', office:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>', check:'<path d="M5 12l5 5L20 7"/>', shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>', redo:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', plus:'<path d="M12 5v14M5 12h14"/>', arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' };
+const ic = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+
+Object.assign(P, { shop:'<path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/>', key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>', dots:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>', left:'<path d="M15 6l-6 6 6 6"/>', right:'<path d="M9 6l6 6-6 6"/>' });
+
+/* ═══ WORKFLOW DATA: every space type has its own kinds, questions, cleans, extras, times & frequencies ═══ */
+const T = {
+  home:       { n:'Home / House / Apartment', d:'Houses, flats and apartments', i:'home', res:1, base:1, subq:'What kind of home is it?', sub:['Apartment / flat','House','Townhouse / duplex','Studio'], cleans:['regular','deep','move','post','custom'], slots:['8:00 AM','9:30 AM','11:00 AM','2:00 PM'], end:19*60, closed:[0], lim:[6], freqs:['once','weekly','biweekly','monthly','custom'] },
+  office:     { n:'Office / Workplace', d:'Offices and shared workspaces', i:'office', base:.5, subq:'What kind of office is it?', sub:['Open-plan office','Private offices','Co-working space','Mixed'], cleans:['regular','after','deep','post','custom'], slots:['5:30 AM','6:00 PM','8:00 PM','10:00 PM'], end:32*60, closed:[], lim:[0], freqs:['once','daily','multi','weekly','custom'] },
+  commercial: { n:'Commercial Space', d:'Shop, clinic, salon, restaurant…', i:'shop', base:.5, subq:'What kind of business is it?', sub:['Shop / retail','Clinic / medical','Salon / spa','Restaurant / café','Other business'], cleans:['regular','sanit','deep','post','custom'], slots:['5:00 AM','7:00 AM','9:00 PM','11:00 PM'], end:34*60, closed:[], lim:[0], freqs:['once','daily','multi','weekly','monthly','custom'] },
+  rental:     { n:'Rental / Airbnb / Short-let', d:'Turnovers and guest-ready resets', i:'key', res:1, base:.5, subq:'What kind of rental is it?', sub:['Studio / 1 bedroom','2–3 bedrooms','Large house / villa'], cleans:['turn','pre','deep','party','custom'], slots:['10:00 AM','11:00 AM','12:00 PM','1:00 PM','3:00 PM'], end:18*60, closed:[], lim:[], freqs:['once','checkout','weekly','custom'] },
+  other:      { n:'Other', d:'Warehouse, church, event space…', i:'dots', base:1, subq:'What kind of space is it?', sub:['Warehouse / industrial','Church / worship centre','Event hall / venue','School / training centre','Something else'], cleans:['regular','deep','party','post','custom'], slots:['8:00 AM','10:00 AM','1:00 PM','6:00 PM'], end:22*60, closed:[0], lim:[6], freqs:['once','weekly','monthly','custom'] }
+};
+const CLEANS = { regular:['Regular / Maintenance Clean',1,'Keep things consistently fresh'], deep:['Deep Clean',1.6,'Top-to-bottom, including hard-to-reach spots'], move:['Move-in / Move-out Clean',1.5,'Empty-property reset for handovers'], post:['Post-renovation Clean',2,'Dust, debris and paint residue after works'], custom:['Custom Clean',1.2,'Tell us exactly what you need'], after:['After-hours Clean',1,'Done while the workplace is empty'], sanit:['Sanitise & Disinfect',1.3,'High-touch surfaces and hygiene protocols'], turn:['Turnover Clean (between guests)',.9,'Guest-ready reset, linen and restock'], pre:['Pre-arrival Refresh',.7,'Light touch-up before guests arrive'], party:['Post-party / Post-event Clean',1.8,'Recover the space after an event'] };
+const ONCE = ['move', 'post', 'party', 'pre']; // one-off cleans skip the Frequency step entirely
+const FREQS = { once:'One-time', weekly:'Every week', biweekly:'Every two weeks', monthly:'Once a month', custom:'Custom schedule', daily:'Every weekday', multi:'A few times a week', checkout:'After every guest checkout' };
+const SG = {
+  home: ['Please focus more on the kitchen and bathrooms', 'Use the side entrance, code is 7391', 'There are fragile items on the shelves'],
+  office: ['Office is still in use, please be quiet', 'Please empty bins and replace liners', 'Do not move papers on desks'],
+  commercial: ['Please focus more on the kitchen and bathrooms', 'Use the back entrance, code is 7391', 'Keep stock and equipment where it is'],
+  rental: ['Leave towels folded on the bed', 'Please report any damage or missing items', 'Send photos once the clean is complete'],
+  other: ['Use the side entrance, code is 7391', 'Chairs and tables need to be reset after cleaning', 'Please be careful around the stage / equipment']
+};
+const SGS = { 'Restaurant / café': ['Avoid the prep area while staff are cooking', 'Degrease behind the cooking line'], 'Clinic / medical': ['Use only our approved disinfectants', 'Do not enter the sterile room'], 'Salon / spa': ['Hair clippings collect under the chairs', 'Chemical stains on the wash basins'], 'Apartment / flat': ['Use the service lift, building code is 7391'], House: ['Dog is friendly but keep the bedroom closed'] };
+
+const QS = [];
+const Q = (k, id, l, o = {}) => QS.push({ k, id, l, g: 'lay', ...o });
+const Cn = (id, l, lo, hi, o) => Q('cnt', id, l, { lo, hi, ...o });
+const Gs = (id, l, opts, o) => Q('seg', id, l, { o: opts, ...o });
+const Yn = (id, l, o) => Q('seg', id, l, { o: ['No', 'Yes'], ...o });
+const Ch = (id, l, opts, o) => Q('chips', id, l, { o: opts, ...o });
+const Tx = (id, l, o) => Q('txt', id, l, o);
+const is = (...s) => s.includes(A.sub);
+const res = () => !!T[S.type].res;
+const SIZES = ['Small', 'Medium', 'Large', 'Very Large'];
+
+/* location group: kind of space (differs per type) + type-specific extras */
+Object.entries(T).forEach(([k, t]) => Gs('sub', t.subq, t.sub, { g: 'loc', t: [k], h: { 'Large house / villa': 1.5, '2–3 bedrooms': .7 } }));
+Gs('parking', 'Parking / access nearby?', ['Street parking', 'Driveway / garage', 'Paid / permit parking'], { g: 'loc', t: ['home'] });
+Tx('listing', 'Listing / unit name (optional)', { g: 'loc', t: ['rental'], ph: 'e.g. Sunset Loft' });
+Tx('biz', 'Company / business name (optional)', { g: 'loc', t: ['office', 'commercial'] });
+
+/* layout group: home */
+Gs('floor', 'Which floor?', ['Ground', '1st–3rd', '4th or higher'], { t: ['home'], w: () => is('Apartment / flat') });
+Yn('lift', 'Is there a lift?', { t: ['home'], w: () => is('Apartment / flat') && A.floor !== 'Ground' });
+Cn('storeys', 'Floors / storeys', 1, 4, { t: ['home'], w: () => is('House', 'Townhouse / duplex'), u: .4 });
+Cn('beds', 'Bedrooms', 0, 10, { t: ['home'], w: () => !is('Studio'), u: .5, d: 2 });
+Cn('baths', 'Bathrooms', 1, 8, { t: ['home', 'rental'], u: .5 });
+Cn('living', 'Living areas', 0, 6, { t: ['home'], w: () => !is('Studio'), u: .5, d: 1 });
+Gs('kitchen', 'Kitchen', ['Standard', 'Large', 'Open plan'], { t: ['home'], h: { Large: .5, 'Open plan': .5 } });
+Ch('outdoor', 'Outdoor areas', ['Balcony', 'Terrace'], { t: ['home'], w: () => is('Apartment / flat', 'Studio'), hc: .3 });
+Ch('outdoor', 'Outdoor areas', ['Patio', 'Garden / yard', 'Garage', 'Balcony'], { t: ['home'], w: () => is('House', 'Townhouse / duplex'), hc: .4 });
+Gs('carpet', 'Carpeted areas?', ['None', 'Some rooms', 'Most of the space'], { t: ['home', 'office'], h: { 'Some rooms': .4, 'Most of the space': .9 } });
+/* layout group: rental */
+Cn('beds', 'Beds to make up', 1, 12, { t: ['rental'], u: .25, d: 2 });
+Cn('guests', 'Maximum guests', 1, 20, { t: ['rental'], d: 4, u: .05 });
+Gs('kitchen', 'Kitchen', ['Kitchenette', 'Full kitchen'], { t: ['rental'], h: { 'Full kitchen': .4 } });
+Yn('hottub', 'Hot tub, pool or sauna?', { t: ['rental'], h: { Yes: .8 } });
+Ch('outdoor', 'Outdoor areas', ['Balcony', 'Patio', 'Garden / yard', 'BBQ area'], { t: ['rental'], hc: .3 });
+/* layout group: office */
+Gs('size', 'Approximate size', SIZES, { t: ['office', 'commercial', 'other'], w: () => !is('Restaurant / café'), h: { Small: 2, Medium: 3.5, Large: 5, 'Very Large': 7 } });
+Cn('desks', 'Workstations', 1, 500, { t: ['office'], w: () => is('Open-plan office', 'Mixed'), u: .03, d: 10 });
+Cn('offices', 'Private offices', 1, 60, { t: ['office'], w: () => is('Private offices', 'Mixed'), u: .2, d: 4 });
+Cn('hotdesks', 'Hot desks / phone booths', 1, 100, { t: ['office'], w: () => is('Co-working space'), u: .03, d: 12 });
+Cn('meet', 'Meeting rooms', 0, 30, { t: ['office'], u: .2, d: 2 });
+Yn('reception', 'Reception / lobby area?', { t: ['office'], h: { Yes: .3 } });
+/* layout group: commercial */
+Cn('windows', 'Display windows / glass frontage', 0, 20, { t: ['commercial'], w: () => is('Shop / retail'), u: .2, d: 2 });
+Cn('fitting', 'Fitting rooms', 0, 20, { t: ['commercial'], w: () => is('Shop / retail'), u: .1 });
+Yn('storage', 'Stock / storage room?', { t: ['commercial'], w: () => is('Shop / retail'), h: { Yes: .4 } });
+Cn('rooms', 'Treatment / consulting rooms', 1, 30, { t: ['commercial'], w: () => is('Clinic / medical'), u: .5, d: 3 });
+Yn('waiting', 'Waiting area?', { t: ['commercial'], w: () => is('Clinic / medical'), h: { Yes: .4 } });
+Yn('clinical', 'Sterile / clinical areas?', { t: ['commercial'], w: () => is('Clinic / medical'), h: { Yes: .8 } });
+Cn('stations', 'Styling / treatment stations', 1, 30, { t: ['commercial'], w: () => is('Salon / spa'), u: .3, d: 4 });
+Cn('basins', 'Wash basins', 0, 15, { t: ['commercial'], w: () => is('Salon / spa'), u: .15, d: 2 });
+Gs('dining', 'Dining area', ['Small (up to 20 seats)', 'Medium (20–60 seats)', 'Large (60+ seats)'], { t: ['commercial'], w: () => is('Restaurant / café'), h: { 'Small (up to 20 seats)': .5, 'Medium (20–60 seats)': 1.5, 'Large (60+ seats)': 3 } });
+Gs('kit', 'Kitchen', ['Small / prep only', 'Full commercial kitchen'], { t: ['commercial'], w: () => is('Restaurant / café'), h: { 'Full commercial kitchen': 1.5 } });
+Yn('hood', 'Extraction hood / grease filters?', { t: ['commercial'], w: () => is('Restaurant / café'), h: { Yes: .8 } });
+Yn('coldroom', 'Cold room / walk-in fridge?', { t: ['commercial'], w: () => is('Restaurant / café'), h: { Yes: .4 } });
+Yn('pantry', 'Kitchen / pantry / break room?', { t: ['office', 'commercial'], w: () => !is('Restaurant / café'), h: { Yes: .5 } });
+Cn('baths', 'Toilets / bathrooms', 0, 30, { t: ['office', 'commercial', 'other'], u: .3, d: 2 });
+/* layout group: other */
+Tx('desc', 'Short description of the space', { t: ['other'], ph: 'e.g. church hall with stage, kitchen and two toilets', req: 1 });
+Gs('floors', 'Main floor type', ['Hard / tiled', 'Carpet', 'Wood / sports hall', 'Mixed'], { t: ['other'], h: { Carpet: .5, 'Wood / sports hall': .4 } });
+Yn('kitchenO', 'Kitchen on site?', { t: ['other'], h: { Yes: .5 } });
+
+/* condition & access group: branches on condition, occupancy and who is on site */
+const cg = { g: 'cond' };
+Gs('cond', 'Current condition', ['Normal', 'Needs extra attention', 'Quite messy'], { ...cg, cm: { 'Needs extra attention': 1.15, 'Quite messy': 1.3 } });
+Ch('attn', 'Where does it need the most attention?', ['Kitchen', 'Bathrooms', 'Floors', 'Windows', 'Clutter', 'Pet hair'], { ...cg, t: ['home', 'rental'], w: () => A.cond !== 'Normal', hc: .2 });
+Ch('attn', 'Where does it need the most attention?', ['Kitchen / pantry', 'Toilets', 'Floors', 'Glass & windows', 'Waste / clutter', 'High-touch areas'], { ...cg, t: ['office', 'commercial', 'other'], w: () => A.cond !== 'Normal', hc: .2 });
+Ch('buildup', 'What kind of build-up?', ['Grease', 'Limescale', 'Mould / damp', 'Dust & debris'], { ...cg, w: () => A.cond === 'Quite messy', hc: .3 });
+Yn('pets', 'Pets or animals at the property?', { ...cg, t: ['home'] });
+Yn('pets', 'Did a guest bring pets? (pet hair needs extra time)', { ...cg, t: ['rental'], h: { Yes: .6 } });
+Ch('petkind', 'Which pets?', ['Dog', 'Cat', 'Small animals', 'Other'], { ...cg, t: ['home', 'rental'], w: () => A.pets === 'Yes' });
+Gs('pethome', 'Will the pets be home during the clean?', ['Yes, friendly', 'Yes, keep separate', 'No'], { ...cg, t: ['home'], w: () => A.pets === 'Yes' });
+Gs('occ', 'Is the home occupied or empty?', ['Occupied', 'Empty'], { ...cg, t: ['home'], w: () => !movedEmpty() });
+Gs('athome', 'Will someone be home during the clean?', ['Yes', 'No'], { ...cg, t: ['home'], w: () => !movedEmpty() && A.occ === 'Occupied' });
+Gs('access', 'How will we get in?', ['Key box / lockbox', 'Smart-lock code', 'Neighbour / concierge', 'Meet on site'], { ...cg, t: ['home'], w: () => movedEmpty() || A.occ === 'Empty' || A.athome === 'No' });
+Gs('staff', 'Will staff be on site during the clean?', ['Yes', 'No'], { ...cg, t: ['office', 'commercial'], w: () => A.clean !== 'after' });
+Yn('quiet', 'Should we keep noise low?', { ...cg, t: ['office', 'commercial'], w: () => A.clean !== 'after' && A.staff === 'Yes' });
+Gs('access', 'How will we get in?', ['Key holder meets us', 'Key box / lockbox', 'Reception / security', 'Keys provided in advance'], { ...cg, t: ['office', 'commercial'], w: () => A.staff === 'No' || A.clean === 'after' });
+Yn('alarm', 'Is there an alarm to disarm? (we’ll confirm details by phone)', { ...cg, t: ['office', 'commercial'], w: () => A.staff === 'No' || A.clean === 'after' });
+Gs('guest', 'Guest status', ['Vacant between guests', 'Same-day checkout', 'Guest staying (mid-stay)'], { ...cg, t: ['rental'], w: () => A.clean !== 'pre' });
+Gs('access', 'How will we get in?', ['Key box / lockbox', 'Smart-lock code', 'Host meets us', 'Property manager'], { ...cg, t: ['rental'] });
+Gs('present', 'Will anyone be there during the clean?', ['Nobody', 'Caretaker / staff on site'], { ...cg, t: ['other'] });
+Gs('access', 'How will we get in?', ['Caretaker opens up', 'Key box / lockbox', 'Keys provided in advance'], { ...cg, t: ['other'], w: () => A.present === 'Nobody' });
+Tx('skip', 'Areas to skip or that will be locked (optional)', cg);
+
+/* clean-specific follow-ups: change with the type of clean AND the space */
+const cl = { g: 'cl' }, cs = k => () => A.clean === k;
+Ch('focus', 'Focus areas', ['Kitchen', 'Bathrooms', 'Bedrooms', 'Living areas', 'Appliances', 'Windows'], { ...cl, t: ['home', 'rental'], w: cs('deep'), hc: .2 });
+Ch('focus', 'Focus areas', ['Kitchen / pantry', 'Toilets', 'Floors', 'Desks & fixtures', 'Glass & windows'], { ...cl, t: ['office', 'commercial', 'other'], w: cs('deep'), hc: .2 });
+Gs('moveDir', 'Moving in or moving out?', ['Moving out', 'Moving in'], { ...cl, w: cs('move') });
+Gs('empty', 'Is the property already empty?', ['Yes', 'Not yet, empty by clean day'], { ...cl, w: cs('move') });
+Tx('handover', 'Key handover / inspection date (optional)', { ...cl, w: cs('move') });
+Ch('works', 'What work was done?', ['Painting', 'Tiling', 'Carpentry', 'Plastering', 'Full renovation'], { ...cl, w: cs('post'), hc: .3 });
+Gs('dust', 'How much dust and debris?', ['Light', 'Moderate', 'Heavy'], { ...cl, w: cs('post'), h: { Moderate: .75, Heavy: 1.5 } });
+Yn('debris', 'Debris removal needed?', { ...cl, w: cs('post'), h: { Yes: .6 } });
+Gs('nextin', 'When does the next guest arrive?', ['Same day', 'Within a few days', 'No booking yet'], { ...cl, w: cs('turn') });
+Cn('linen', 'Linen sets to change', 0, 20, { ...cl, w: cs('turn'), u: .15, d: 2 });
+Yn('restock', 'Restock toiletries, coffee & basics?', { ...cl, w: cs('turn'), h: { Yes: .3 } });
+Yn('welcome', 'Set up a welcome pack?', { ...cl, w: cs('pre'), h: { Yes: .2 } });
+Gs('eventType', 'What kind of event was it?', ['Party', 'Wedding / celebration', 'Corporate event', 'Other'], { ...cl, w: cs('party') });
+Gs('guests2', 'Roughly how many guests?', ['Under 25', '25–75', '75–150', '150+'], { ...cl, w: cs('party'), h: { '25–75': 1, '75–150': 2, '150+': 3 } });
+Yn('waste', 'Bottle and waste removal needed?', { ...cl, w: cs('party'), h: { Yes: .5 } });
+Gs('why', 'Reason for disinfection', ['Routine protocol', 'After illness / outbreak', 'Before opening'], { ...cl, w: cs('sanit'), h: { 'After illness / outbreak': .8 } });
+Ch('surfaces', 'Surfaces to treat', ['Hard surfaces', 'Soft furnishings', 'Air vents', 'Equipment'], { ...cl, w: cs('sanit'), hc: .3 });
+Yn('bins', 'Include bin and recycling collection?', { ...cl, w: cs('after'), h: { Yes: .3 } });
+Tx('cdesc', 'Describe the clean you need', { ...cl, w: cs('custom'), req: 1, ph: 'Tell us what should be cleaned' });
+
+/* ═══ CROSS-INFLUENCE: every answer can open, close or reshape other questions, in earlier AND later steps ═══ */
+const movedEmpty = () => A.clean === 'move' && A.empty === 'Yes';
+const has = n => (A.extras || []).includes(n);
+const dow = () => S.date ? new Date(S.date + 'T12:00:00').getDay() : -1;
+const startMin = () => S.slot ? toMin(S.slot) : -1;
+const hint = k => A.cond === 'Quite messy' ? (k === 'deep' ? ' · Recommended: it’s quite messy' : k === 'regular' ? ' · Heads up: may run longer' : '') : A.cond === 'Needs extra attention' && k === 'deep' ? ' · Suggested for the extra attention' : A.pets === 'Yes' && k === 'deep' ? ' · Good for pet hair' : '';
+
+/* follow-ups opened by the extras you pick */
+const ex = { g: 'ex' };
+Gs('winCount', 'How many windows?', ['1–5', '6–15', '16+'], { ...ex, w: () => has('Interior windows'), h: { '6–15': .5, '16+': 1.2 } });
+Yn('winHigh', 'Are any windows hard to reach (tall or high up)?', { ...ex, w: () => has('Interior windows') && (A.floor === '4th or higher' || A.storeys >= 3 || A.size === 'Very Large' || is('Shop / retail')), h: { Yes: .5 } });
+Ch('apps', 'Which appliances?', ['Oven', 'Microwave', 'Dishwasher', 'Washing machine'], { ...ex, w: () => has('Inside oven / appliances'), hc: .2 });
+Gs('carpetArea', 'How much carpet / upholstery?', ['A few rooms', 'Whole floor', 'Whole property'], { ...ex, w: () => has('Carpet / upholstery cleaning'), h: { 'Whole floor': .8, 'Whole property': 1.6 } });
+Yn('stains', 'Any stains to treat?', { ...ex, w: () => has('Carpet / upholstery cleaning'), h: { Yes: .4 } });
+Cn('loads', 'Loads of laundry', 1, 6, { ...ex, w: () => has('Laundry'), u: .35, d: 2 });
+Yn('washer', 'Is there a washer and dryer on site?', { ...ex, w: () => has('Laundry') });
+Gs('linenBy', 'Who supplies the linens?', ['I will', 'Please use house linens'], { ...ex, w: () => has('Changing bed linens') });
+Ch('areasOut', 'Which outdoor areas?', ['Balcony', 'Patio', 'Garden / yard', 'Terrace', 'BBQ area', 'Garage'], { ...ex, w: () => has('Balcony / outdoor area'), hc: .3 });
+Gs('degrease', 'When was the hood last professionally degreased?', ['Within 6 months', '6–12 months', 'Over a year ago', 'Never'], { ...ex, w: () => has('Extraction hood degrease'), h: { 'Over a year ago': .5, Never: 1 } });
+Ch('touch', 'Priority high-touch areas', ['Door handles', 'Switches', 'Screens / POS', 'Shared equipment', 'Rails & lifts'], { ...ex, w: () => has('High-touch disinfection'), hc: .1 });
+Gs('wallH', 'Wall and ceiling height', ['Standard', 'High ceilings'], { ...ex, w: () => has('Wall & ceiling spot-clean'), h: { 'High ceilings': .8 } });
+
+/* follow-ups opened by the date, start time and length of the clean */
+const sc = { g: 'sc' };
+Gs('team', 'This is a long clean. How should we staff it?', ['One cleaner, longer visit', 'Two cleaners', 'Larger team'], { ...sc, w: () => rawHours() > 6 });
+Gs('weekend', 'It’s a weekend. Is the building open?', ['Open as usual', 'Closed, we’ll arrange access'], { ...sc, t: ['office', 'commercial', 'other'], w: () => [0, 6].includes(dow()) });
+Yn('early', 'Is access arranged before 7 AM?', { ...sc, w: () => startMin() >= 0 && startMin() < 420 });
+Yn('late', 'Is access arranged for after-hours (8 PM or later)?', { ...sc, t: ['office', 'commercial', 'other'], w: () => startMin() >= 1200 });
+Gs('rush', 'This date is very soon. If we can’t make it?', ['Call me to rearrange', 'Move to the next available day'], { ...sc, w: () => S.date && new Date(S.date + 'T12:00:00') - Date.now() < 2 * 864e5 });
+
+/* follow-ups opened by how often you want it */
+const fq = { g: 'fq' };
+Gs('sameDay', 'Keep the same weekday every time?', ['Same weekday', 'Flexible'], { ...fq, w: () => ['weekly', 'biweekly'].includes(S.freq) });
+Gs('sameDate', 'Which day each month?', ['Same date', 'Same weekday (e.g. 1st Monday)'], { ...fq, w: () => S.freq === 'monthly' });
+Yn('sat', 'Include Saturdays too?', { ...fq, w: () => S.freq === 'daily' });
+Ch('days', 'Which days?', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], { ...fq, w: () => S.freq === 'multi' });
+Gs('sync', 'How will we learn about checkouts?', ['Calendar sync (we’ll contact you)', 'You message us each time', 'Fixed weekly schedule'], { ...fq, w: () => S.freq === 'checkout' });
+Yn('keyHold', 'Can we keep a key / code for future visits?', { ...fq, w: () => S.freq !== 'once' && ['Meet on site', 'Key holder meets us', 'Host meets us', 'Caretaker opens up', 'Neighbour / concierge'].includes(A.access) });
+Yn('firstDeep', 'Start with a deeper first visit?', { ...fq, w: () => S.freq !== 'once' && A.clean === 'regular', h: { Yes: 1 } });
+
+/* follow-ups opened by how we get in and who is there */
+const ct = { g: 'ct' }, meet = ['Meet on site', 'Key holder meets us', 'Host meets us', 'Caretaker opens up'];
+Tx('onsite', 'On-site contact name & number', { ...ct, w: () => meet.includes(A.access) || A.athome === 'Yes' || A.staff === 'Yes' || A.guest === 'Guest staying (mid-stay)', ph: 'Who should we ask for?' });
+Gs('codeVia', 'How should we receive the access code?', ['Include it in my notes', 'Call me', 'Text me'], { ...ct, w: () => ['Key box / lockbox', 'Smart-lock code'].includes(A.access) });
+Gs('petNote', 'Pet instructions', ['No special instructions', 'Please keep pets in one room', 'Pets can roam'], { ...ct, w: () => A.pets === 'Yes' && A.pethome !== 'No' });
+
+/* extras: each one appears only when earlier answers make it relevant */
+const kit = () => res() || A.pantry === 'Yes' || is('Restaurant / café') || A.kitchenO === 'Yes';
+const EX = [
+  ['Inside oven / appliances', .5, kit], ['Inside fridge', .4, kit], ['Interior windows', .8, () => true],
+  ['Cabinets & drawers (inside)', .8, () => res() || A.clean === 'move'], ['Baseboards / skirting', .5, () => true],
+  ['Light switches & handles', .3, () => true], ['Laundry', .7, () => S.type === 'home'], ['Changing bed linens', .5, () => res() && A.clean !== 'turn'],
+  ['Carpet / upholstery cleaning', 1, () => !!A.carpet && A.carpet !== 'None'], ['Balcony / outdoor area', .5, () => (A.outdoor || []).length > 0],
+  ['High-touch disinfection', .5, () => A.clean !== 'sanit'], ['Pet hair removal', .7, () => A.pets === 'Yes'],
+  ['Restock supplies (toiletries, coffee)', .3, () => S.type === 'rental' && A.clean !== 'turn'], ['Waste & recycling removal', .3, () => !res() && A.clean !== 'after'],
+  ['Extraction hood degrease', 1, () => is('Restaurant / café')], ['Treatment-room terminal clean', .8, () => is('Clinic / medical')],
+  ['Glass & shopfront', .6, () => is('Shop / retail')], ['Hot tub / pool surround', .8, () => A.hottub === 'Yes'],
+  ['Wall & ceiling spot-clean', .7, () => A.clean === 'post' || A.cond === 'Quite messy']
+];
+
+/* ═══ STATE ═══ */
+let cur = 'type', done = false, calM = 0;
+const S = { type:'home', address:'', lat:null, lon:null, locNotes:'', date:'', slot:'', freq:'once', custom:'', notes:'', name:'', email:'', phone:'', website:'', A:{} };
+try { Object.assign(S, JSON.parse(localStorage.getItem('bk2') || '{}')); } catch {}
+const A = S.A = S.A || {};
+if (!T[S.type]) S.type = 'home';
+if (S.date && new Date(S.date) <= new Date()) { S.date = ''; S.slot = ''; }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const fmtDate = (d, long) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', long ? { weekday:'long', month:'long', day:'numeric' } : { weekday:'short', month:'short', day:'numeric' }) : '';
+const Ty = () => T[S.type];
+const vis = q => (!q.t || q.t.includes(S.type)) && (!q.w || q.w());
+const vqs = () => QS.filter(vis);
+const vq = id => vqs().find(q => q.id === id);
+const exs = () => EX.filter(e => e[2]());
+const NAMES = { type:'Space', loc:'Location', lay:'Layout', cond:'Condition', clean:'Clean', sched:'Schedule', freq:'Frequency', notes:'Notes', review:'Review' };
+const steps = () => ['type', 'loc', 'lay', 'cond', 'clean', 'sched', ...(ONCE.includes(A.clean) ? [] : ['freq']), 'notes', 'review'];
+
+function ensure() {
+  for (let p = 0; p < 3; p++) {
+    if (!Ty().cleans.includes(A.clean)) A.clean = Ty().cleans[0];
+    A.extras = (A.extras || []).filter(n => EX.some(e => e[0] === n && e[2]()));
+    const live = new Set(vqs().map(q => q.id));
+    Object.keys(A).forEach(k => { if (!live.has(k) && !['clean', 'extras', 'extraOther'].includes(k)) delete A[k]; });
+    vqs().forEach(q => { const v = A[q.id];
+      if (q.k === 'cnt') A[q.id] = Math.min(q.hi, Math.max(q.lo, typeof v === 'number' ? v : (q.d ?? q.lo)));
+      else if (q.k === 'seg') A[q.id] = q.o.includes(v) ? v : q.o[0];
+      else if (q.k === 'chips') A[q.id] = (Array.isArray(v) ? v : []).filter(x => q.o.includes(x));
+      else A[q.id] = typeof v === 'string' ? v : ''; });
+    if (!Ty().cleans.includes(A.clean)) A.clean = Ty().cleans[0];
+  }
+  if (typeof A.extraOther !== 'string') A.extraOther = '';
+  if (ONCE.includes(A.clean) || !Ty().freqs.includes(S.freq)) S.freq = 'once';
+  if (S.date && !dayOk(new Date(S.date + 'T12:00:00'))) S.date = '';
+  if (S.slot && !slotOk(S.slot)) S.slot = '';
+  if (!steps().includes(cur)) cur = steps()[0];
+}
+
+/* live duration estimate */
+function rawHours() {
+  let h = Ty().base, cm = 1;
+  QS.filter(q => q.id !== 'team' && vis(q)).forEach(q => { const v = A[q.id];
+    if (q.k === 'cnt') h += (v || 0) * (q.u || 0);
+    else if (q.k === 'seg') { h += q.h?.[v] || 0; if (q.cm) cm = q.cm[v] || 1; }
+    else if (q.k === 'chips') h += (v || []).length * (q.hc || 0); });
+  return h * (CLEANS[A.clean] || [0, 1])[1] * cm + exs().filter(e => A.extras.includes(e[0])).reduce((a, e) => a + e[1], 0);
+}
+function hours() { const r = rawHours(), f = r > 6 ? ({ 'Two cleaners': .55, 'Larger team': .35 }[A.team] || 1) : 1; return Math.max(2, Math.round(r * f * 2) / 2); }
+const t12 = m => { const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+const toMin = s => { const [t, p] = s.split(' '); let [h, m] = t.split(':').map(Number); if (p === 'PM' && h < 12) h += 12; if (p === 'AM' && h === 12) h = 0; return h * 60 + m; };
+const finish = s => t12(toMin(s) + hours() * 60);
+const cutoff = () => A.clean === 'turn' && A.nextin === 'Same day' ? 15 * 60 : Ty().end;
+const limDay = () => S.date && Ty().lim.includes(dow());
+const slotOk = s => toMin(s) + hours() * 60 <= cutoff() && (!limDay() || Ty().slots.indexOf(s) < Math.ceil(Ty().slots.length / 2));
+const slotWhy = s => toMin(s) + hours() * 60 > cutoff() ? 'Too late for this clean' : 'Fully booked on this day';
+const freqTxt = () => FREQS[S.freq] + (S.freq === 'custom' && S.custom ? ': ' + S.custom : '');
+
+/* setters used by the generated UI */
+const sa = (id, i) => { A[id] = vq(id).o[i]; render(); };
+const ta = (id, i) => { const o = vq(id).o[i], a = A[id], j = a.indexOf(o); j < 0 ? a.push(o) : a.splice(j, 1); render(); };
+const adjA = (id, d) => { const q = vq(id); A[id] = Math.min(q.hi, Math.max(q.lo, A[id] + d)); render(); };
+const togX = i => { const n = exs()[i][0], j = A.extras.indexOf(n); j < 0 ? A.extras.push(n) : A.extras.splice(j, 1); render(); };
+const goto = id => { cur = id; render(); $('book').scrollIntoView({ behavior: 'smooth' }); };
+const setType = k => { S.type = k; render(); };
+const lbl = t => `<span class="lbl">${t}</span>`;
+const ICO = { beds: 'bed', baths: 'drop' };
+function rq(q) {
+  const v = A[q.id];
+  if (q.k === 'cnt') return `<div class="cnt"><span>${ic(ICO[q.id] || 'home', 20)}${q.l}</span><div><button onclick="adjA('${q.id}',-1)">−</button><output>${v}</output><button onclick="adjA('${q.id}',1)">+</button></div></div>`;
+  if (q.k === 'seg') return lbl(q.l) + `<div class="seg" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">${q.o.map((o, i) => `<button class="${v === o ? 'sel' : ''}" onclick="sa('${q.id}',${i})">${o}</button>`).join('')}</div>`;
+  if (q.k === 'chips') return lbl(q.l) + `<div class="chips">${q.o.map((o, i) => `<button class="chip ${v.includes(o) ? 'sel' : ''}" onclick="ta('${q.id}',${i})">${o}</button>`).join('')}</div>`;
+  return `<div class="f" style="margin-top:20px"><label>${q.l}</label><input value="${esc(v)}" placeholder="${q.ph || ''}" oninput="A['${q.id}']=this.value"></div>`;
+}
+const group = g => vqs().filter(q => q.g === g && q.id !== 'sub').map(rq).join('');
+
+/* review / email sections (single source of truth, built from the questions actually asked) */
+function sections() {
+  const R = a => a.filter(x => x[1] !== '' && x[1] != null && !(Array.isArray(x[1]) && !x[1].length)).map(([k, v]) => [k, Array.isArray(v) ? v.join(', ') : v]);
+  const qr = g => R(vqs().filter(q => q.g === g && q.id !== 'sub').map(q => [q.l, A[q.id]]));
+  return [
+    { t: 'Space', s: 'type', rows: R([['Type', Ty().n], ['Kind', A.sub]]) },
+    { t: 'Location', s: 'loc', rows: R([['Address', S.address], ['Location notes', S.locNotes], ...qr('loc')]) },
+    { t: 'Layout', s: 'lay', rows: qr('lay') },
+    { t: 'Condition & access', s: 'cond', rows: qr('cond') },
+    { t: 'Cleaning', s: 'clean', rows: R([['Type of clean', CLEANS[A.clean][0]], ...qr('cl'), ['Extras', [...A.extras, A.extraOther].filter(Boolean)], ...qr('ex'), ['Estimated duration', `~${hours()} hours`]]) },
+    { t: 'Schedule', s: 'sched', rows: R([['Date', fmtDate(S.date, 1)], ['Start time', S.slot], ['Est. finish', S.slot ? finish(S.slot) : ''], ['Frequency', freqTxt()], ...qr('sc'), ...qr('fq')]) },
+    { t: 'Special instructions', s: 'notes', rows: R([...qr('ct'), ['Notes', S.notes]]) },
+    { t: 'Customer', s: 'notes', rows: R([['Name', S.name], ['Email', S.email], ['Phone', S.phone]]) }
+  ].filter(x => x.rows.length);
+}
+
+const line = (i, k, v, to) => `<div class="ln">${ic(i, 18)}<div><small>${k}</small><span>${v}</span></div>${!done ? `<button onclick="goto('${to}')">Edit</button>` : ''}</div>`;
+function summary() {
+  $('sum').innerHTML =
+    line(Ty().i, 'Space', `${Ty().n}<br><small style="text-transform:none;letter-spacing:0">${esc(A.sub || '')}</small>`, 'type') +
+    (S.address.trim() ? line('pin', 'Address', esc(S.address), 'loc') : '') +
+    line('spark', 'Clean', CLEANS[A.clean][0] + (A.extras.length ? ` + ${A.extras.length} extra${A.extras.length > 1 ? 's' : ''}` : ''), 'clean') +
+    line('clock', 'Est. duration', `~${hours()} hours`, 'clean') +
+    line('cal', 'When', S.date ? `${fmtDate(S.date)}${S.slot ? ' · ' + S.slot : ''}` : 'Not chosen yet', 'sched') +
+    (steps().includes('freq') ? line('redo', 'Frequency', FREQS[S.freq], 'freq') : line('redo', 'Frequency', 'One-time clean', 'clean'));
+  const st = steps(); $('stepof').textContent = done ? 'Confirmed' : `Step ${st.indexOf(cur) + 1} of ${st.length}`;
+}
+
+/* address autocomplete + map (OpenStreetMap) */
+let tmr;
+function suggest(v) {
+  S.address = v; S.lat = S.lon = null; $('map').innerHTML = ''; $('err').textContent = '';
+  clearTimeout(tmr);
+  if (v.trim().length < 4) { $('sug').innerHTML = ''; return; }
+  tmr = setTimeout(async () => {
+    try {
+      const r = await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&q=' + encodeURIComponent(v))).json();
+      window._sug = r;
+      $('sug').innerHTML = r.length ? `<div class="sug">${r.map((x, i) => `<button onclick="pick(${i})">${esc(x.display_name)}</button>`).join('')}</div>` : '';
+    } catch { $('sug').innerHTML = ''; }
+  }, 650);
+}
+function pick(i) { const x = window._sug[i]; S.address = x.display_name; S.lat = +x.lat; S.lon = +x.lon; $('addr').value = S.address; $('sug').innerHTML = ''; showMap(); summary(); }
+function showMap() {
+  if (S.lat == null || !$('map')) return;
+  const d = .004;
+  $('map').innerHTML = `<div class="map"><iframe loading="lazy" title="Map" src="https://www.openstreetmap.org/export/embed.html?bbox=${S.lon - d * 1.6},${S.lat - d},${S.lon + d * 1.6},${S.lat + d}&layer=mapnik&marker=${S.lat},${S.lon}"></iframe></div>`;
+}
+
+/* calendar (closed / limited days depend on the space type) */
+const maxD = new Date(Date.now() + 60 * 864e5);
+const dayOk = dt => { const t = new Date(); t.setHours(0, 0, 0, 0); return dt > t && dt <= maxD && !Ty().closed.includes(dt.getDay()); };
+function cal() {
+  const b = new Date(); b.setDate(1); b.setMonth(b.getMonth() + calM);
+  const y = b.getFullYear(), mo = b.getMonth(), first = new Date(y, mo, 1).getDay(), n = new Date(y, mo + 1, 0).getDate();
+  let cells = '<i></i>'.repeat(first);
+  for (let d = 1; d <= n; d++) {
+    const dt = new Date(y, mo, d), iso = dt.toLocaleDateString('en-CA'), ok = dayOk(dt);
+    cells += `<button ${ok ? '' : 'disabled'} class="${S.date === iso ? 'sel' : ''} ${ok && Ty().lim.includes(dt.getDay()) ? 'lim' : ''}" onclick="S.date='${iso}';render()">${d}</button>`;
+  }
+  return `<div class="cal"><div class="calh"><button ${calM < 1 ? 'disabled' : ''} onclick="calM--;render()">${ic('left', 16)}</button>${b.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}<button ${calM > 1 ? 'disabled' : ''} onclick="calM++;render()">${ic('right', 16)}</button></div>
+  <div class="cg">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<small>${x}</small>`).join('')}${cells}</div><p class="leg">● Limited availability &nbsp;·&nbsp; Struck-through days are unavailable</p></div>`;
+}
+function earliest() {
+  for (let i = 1; i < 61; i++) { const d = new Date(); d.setDate(d.getDate() + i); if (dayOk(d)) { S.date = d.toLocaleDateString('en-CA'); S.slot = Ty().slots.find(slotOk) || Ty().slots[0]; calM = (d.getFullYear() - new Date().getFullYear()) * 12 + d.getMonth() - new Date().getMonth(); break; } }
+  render();
+}
+function upcoming() {
+  if (!S.date || !['weekly', 'biweekly', 'monthly'].includes(S.freq)) return '';
+  const out = []; let d = new Date(S.date + 'T12:00:00');
+  for (let i = 0; i < 4; i++) { out.push(fmtDate(d.toLocaleDateString('en-CA'))); d = new Date(d); S.freq === 'monthly' ? d.setMonth(d.getMonth() + 1) : d.setDate(d.getDate() + (S.freq === 'weekly' ? 7 : 14)); }
+  return `<div class="sec" style="margin-top:20px"><h4>Upcoming visits</h4>${out.map((x, i) => `<div class="rk"><span>Visit ${i + 1}</span><span>${x} · ${S.slot || ''}</span></div>`).join('')}</div>`;
+}
+
+const cards = (list, sel, fn) => list.map(([k, t, d, i]) => `<button class="opt ${sel === k ? 'sel' : ''}" style="${i ? '' : 'padding:15px 18px;margin-bottom:10px'}" onclick="${fn}('${k}')">${i ? `<div class="ico">${ic(i, 24)}</div>` : ''}<div class="fl"><b${i ? '' : ' style="font-size:15px"'}>${t}</b>${d ? `<span class="d">${d}</span>` : ''}</div><i class="rad">${sel === k ? ic('check', 13) : ''}</i></button>`).join('');
+const setClean = k => { A.clean = k; render(); }, setFreq = k => { S.freq = k; render(); };
+
+const views = {
+  type: () => `<h2>What type of space are we cleaning?</h2><p class="sub">Choose one. Every question after this adapts to your choice.</p>` + cards(Object.entries(T).map(([k, t]) => [k, t.n, t.d, t.i]), S.type, 'setType'),
+
+  loc: () => `<h2>Where is the ${esc((A.sub || 'space').toLowerCase())}?</h2><p class="sub">Start typing the address and pick a match to confirm it on the map.</p>
+    <div class="f"><label>Address</label><input id="addr" autocomplete="off" value="${esc(S.address)}" placeholder="Street, city" oninput="suggest(this.value)"><div id="sug"></div></div><div id="map"></div>
+    <div class="f"><label>Location notes (optional)</label><input value="${esc(S.locNotes)}" placeholder="3rd floor, use the back entrance, call when outside, gate code…" oninput="S.locNotes=this.value"></div>
+    ${rq(vq('sub'))}${vqs().filter(q => q.g === 'loc' && q.id !== 'sub').map(rq).join('')}`,
+
+  lay: () => `<h2>Tell us about the ${esc((A.sub || 'space').toLowerCase())}</h2><p class="sub">These questions are specific to a ${esc((A.sub || Ty().n).toLowerCase())}.</p>${group('lay')}`,
+
+  cond: () => `<h2>Condition &amp; access</h2><p class="sub">${res() ? 'Help us plan for the state of the place and how to get in.' : 'Help us plan around your team, your premises and access.'}</p>${group('cond')}`,
+
+  clean: () => `<h2>Choose the type of clean</h2><p class="sub">Options shown are the ones that suit ${esc(Ty().n.toLowerCase())}.</p>
+    ${cards(Ty().cleans.map(k => [k, CLEANS[k][0], CLEANS[k][2] + hint(k)]), A.clean, 'setClean')}${group('cl')}
+    ${lbl('Extra services')}<div class="grid">${exs().map((e, i) => `<button class="opt ${A.extras.includes(e[0]) ? 'sel' : ''}" onclick="togX(${i})"><div class="ico">${ic(A.extras.includes(e[0]) ? 'check' : 'plus', 16)}</div><div class="fl"><b style="font-size:14px">${e[0]}</b></div></button>`).join('')}</div>
+    ${group('ex')}
+    <div class="f" style="margin-top:14px"><label>Something else? (optional)</label><input value="${esc(A.extraOther)}" placeholder="Tell us what you need" oninput="A.extraOther=this.value"></div>
+    <div class="dur">${ic('clock', 26)}<div><small>Estimated duration</small>~${hours()} hours</div></div>`,
+
+  sched: () => { const ok = Ty().slots.filter(slotOk), all = !ok.length;
+    return `<h2>Pick a date &amp; time</h2><p class="sub">${Ty().closed.length ? 'Struck-through days are unavailable for this type of space.' : 'We’re available every day for this type of space.'} Start times shown suit a ~${hours()} hour clean.</p>
+    <button class="btn ghost" style="margin-bottom:18px" onclick="earliest()">${ic('spark', 16)} Earliest available</button>${cal()}
+    ${lbl('Available start times')}${all ? `<p class="leg" style="margin:0 0 12px">${cutoff() < 16 * 60 ? 'A same-day turnover has to finish by 3 PM, and a ~' + hours() + ' hour clean is tight. Pick the earliest start and we’ll send extra cleaners.' : 'A ~' + hours() + ' hour clean doesn’t fit one day here. Pick a start and note it below; we’ll arrange a split visit.'}</p>` : ''}
+    <div class="slots">${Ty().slots.map(t => { const o = all || slotOk(t); return `<button ${o ? '' : 'disabled'} class="${S.slot === t ? 'sel' : ''}" onclick="S.slot='${t}';render()"><div>${t}<small>${o ? `ends ${finish(t)}` : slotWhy(t)}</small></div></button>`; }).join('')}</div>${group('sc')}`; },
+
+  freq: () => `<h2>How often?</h2><p class="sub">Repeat options for ${esc(Ty().n.toLowerCase())}.</p>${cards(Ty().freqs.map(k => [k, FREQS[k]]), S.freq, 'setFreq')}
+    ${S.freq === 'custom' ? `<div class="f"><label>Describe your schedule</label><input value="${esc(S.custom)}" placeholder="e.g. Mondays and Thursdays" oninput="S.custom=this.value"></div>` : ''}${upcoming()}${group('fq')}`,
+
+  notes: () => { const sg = [...(SGS[A.sub] || []), ...SG[S.type]].slice(0, 5);
+    return `<h2>Anything the cleaner should know?</h2><p class="sub">Optional. Tap a suggestion for this type of space to add it.</p>
+    <div class="f"><textarea id="notes" oninput="S.notes=this.value" style="min-height:120px" placeholder="Special instructions…">${esc(S.notes)}</textarea></div>
+    <div class="chips">${sg.map((s, i) => `<button class="chip" onclick="addNote(${i})">+ ${s}</button>`).join('')}</div>
+    ${group('ct')}
+    ${lbl('Your details')}
+    <div class="two"><div class="f" id="f-name"><label>Full name</label><input value="${esc(S.name)}" oninput="up('name',this.value)" autocomplete="name" placeholder="Jane Doe"></div>
+    <div class="f" id="f-phone"><label>Phone</label><input type="tel" value="${esc(S.phone)}" oninput="up('phone',this.value)" autocomplete="tel" placeholder="+1 555 000 0000"></div></div>
+    <div class="f" id="f-email"><label>Email</label><input type="email" value="${esc(S.email)}" oninput="up('email',this.value)" autocomplete="email" placeholder="you@example.com"></div>
+    <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" oninput="S.website=this.value">`; },
+
+  review: () => `<h2>Review &amp; confirm</h2><p class="sub">Tap Edit on any section to change it. Nothing is lost.</p>
+    ${sections().map(x => `<div class="sec"><h4>${x.t}<button onclick="goto('${x.s}')">Edit</button></h4>${x.rows.map(([k, v]) => `<div class="rk"><span>${esc(k)}</span><span>${esc(v).replace(/\n/g, '<br>')}</span></div>`).join('')}</div>`).join('')}`
+};
+
+function addNote(i) { const sg = [...(SGS[A.sub] || []), ...SG[S.type]].slice(0, 5); S.notes = (S.notes ? S.notes.trim() + '\n' : '') + sg[i]; $('notes').value = S.notes; }
+function up(k, v) { S[k] = v; $('f-' + k)?.classList.remove('bad'); $('err').textContent = ''; }
+
+function check() {
+  const e = m => { $('err').textContent = m; return false; };
+  $('err').textContent = '';
+  if (cur === 'loc' && S.address.trim().length < 5) return e('Please enter the address.');
+  if (['lay', 'cond', 'clean'].includes(cur)) { const q = vqs().find(q => q.req && (cur === 'lay' ? q.g === 'lay' : cur === 'clean' ? q.g === 'cl' : false) && !A[q.id].trim()); if (q) return e('Please fill in: ' + q.l); }
+  if (cur === 'sched' && (!S.date || !S.slot)) return e('Please choose a date and a start time.');
+  if (cur === 'freq' && S.freq === 'custom' && S.custom.trim().length < 3) return e('Please describe your custom schedule.');
+  if (cur === 'notes') {
+    const bad = { name: S.name.trim().length < 2, phone: S.phone.replace(/\D/g, '').length < 7, email: !/^\S+@\S+\.\S+$/.test(S.email) };
+    let any = false;
+    for (const k in bad) { $('f-' + k).classList.toggle('bad', bad[k]); any ||= bad[k]; }
+    if (any) return e('Please complete the highlighted fields.');
+  }
+  return true;
+}
+function go(d) { if (d > 0 && !check()) return; const st = steps(); cur = st[Math.max(0, Math.min(st.length - 1, st.indexOf(cur) + d))]; render(); $('book').scrollIntoView({ behavior: 'smooth' }); }
+
+async function submit() {
+  const b = $('submit'); b.disabled = true; b.textContent = 'Sending…'; $('err').textContent = '';
+  try {
+    const r = await fetch(API_URL + '/api/book', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        company: COMPANY_NAME, receiver: RECEIVER_EMAIL,
+        headline: `${Ty().n} (${A.sub}) · ${CLEANS[A.clean][0]}`,
+        when: `${fmtDate(S.date)} · ${S.slot}`,
+        name: S.name, email: S.email, phone: S.phone, website: S.website,
+        sections: sections().map(x => ({ title: x.t, rows: x.rows }))
+      })
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error((j.errors || ['Something went wrong']).join(', '));
+    done = true; saveBooking(j.ref); render(j.ref); $('book').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) {
+    $('err').textContent = e instanceof TypeError ? 'Could not reach the server. Please try again in a moment.' : e.message;
+    b.disabled = false; b.innerHTML = 'Confirm Booking ' + ic('check', 18);
+  }
+}
+
+/* keep a copy of every booking in Supabase so it shows on /dashboard (never blocks the customer) */
+function saveBooking(ref) {
+  if (/YOUR_|YOUR-/.test(SUPABASE_URL + SUPABASE_KEY)) return;
+  fetch(SUPABASE_URL + '/rest/v1/bookings', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Prefer: 'return=minimal' },
+    body: JSON.stringify({ ref, name: S.name, email: S.email, phone: S.phone, space: `${Ty().n} (${A.sub})`, address: S.address, clean_type: CLEANS[A.clean][0], booking_date: S.date, start_time: S.slot, frequency: freqTxt(), sections: sections().map(x => ({ title: x.t, rows: x.rows })) })
+  }).catch(() => {});
+}
+function ics() {
+  const p = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}${String(m % 60).padStart(2, '0')}00`, s = toMin(S.slot), d = S.date.replace(/-/g, '');
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', `DTSTART:${d}T${p(s)}`, `DTEND:${d}T${p(s + hours() * 60)}`, `SUMMARY:${CLEANS[A.clean][0]} - ${COMPANY_NAME}`, `LOCATION:${S.address.replace(/[,;]/g, ' ')}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = 'cleaning.ics'; a.click();
+}
+function again() { try { localStorage.setItem('bk2', JSON.stringify({ type: S.type, name: S.name, email: S.email, phone: S.phone, address: S.address, lat: S.lat, lon: S.lon })); } catch {} location.reload(); }
+
+function render(ref) {
+  ensure(); summary();
+  if (!done) try { localStorage.setItem('bk2', JSON.stringify({ ...S, website: '' })); } catch {}
+  const st = steps(), ci = st.indexOf(cur);
+  $('prog').innerHTML = st.map((id, i) => {
+    const ok = done || i < ci;
+    return `${i ? `<i class="bar ${ok || i === ci ? 'on' : ''}"></i>` : ''}<button class="st ${ok ? 'ok' : ''} ${!done && i === ci ? 'cur' : ''}" ${ok && !done ? `onclick="goto('${id}')"` : 'tabindex="-1"'}><b>${ok ? ic('check', 14) : i + 1}</b><span>${NAMES[id]}</span></button>`;
+  }).join('');
+  if (done) {
+    $('nav').innerHTML = '';
+    $('stage').innerHTML = `<div class="done"><div class="tick">${ic('check', 40)}</div><h2>You’re booked!</h2><p class="sub">A cleaner will be assigned shortly. You’ll receive a confirmation with their details.</p><div class="ref">${ref}</div>
+      ${sections().filter(x => ['Space', 'Cleaning', 'Schedule'].includes(x.t)).map(x => `<div class="sec" style="text-align:left"><h4>${x.t}</h4>${x.rows.map(([k, v]) => `<div class="rk"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>`).join('')}
+      <div class="acts" style="margin:26px 0 18px"><button class="btn" onclick="ics()">${ic('cal', 18)} Add to Calendar</button><button class="btn ghost" onclick="again()">Book another space</button></div>
+      <p class="sub" style="margin:0">Need to change something? Reply to your confirmation and we’ll sort it out.<br><b style="color:var(--fg)">We’ll take great care of your space.</b></p></div>`;
+    return;
+  }
+  $('stage').innerHTML = views[cur]();
+  if (cur === 'loc') showMap();
+  $('nav').innerHTML = `${ci ? `<button class="btn ghost" onclick="go(-1)">Back</button>` : '<span></span>'}${cur !== 'review' ? `<button class="btn" onclick="go(1)">Continue ${ic('arrow', 18)}</button>` : `<button class="btn" id="submit" onclick="submit()">Confirm Booking ${ic('check', 18)}</button>`}`;
+}
+
+/* static page parts */
+$('mark').innerHTML = ic('spark', 18);
+$('brand').textContent = COMPANY_NAME;
+$('fname').textContent = COMPANY_NAME;
+$('fcopy').textContent = `© ${new Date().getFullYear()} ${COMPANY_NAME}. All rights reserved.`;
+$('feat').innerHTML = TRUST.map(([i, t]) => `<div>${ic(i, 18)}${esc(t)}</div>`).join('');
+$('note').innerHTML = ic('info', 18) + '<span>No login needed. Our team confirms the details with you before your visit.</span>';
+$('how').innerHTML = HOW.map(([t, d], i) => `<div class="col"><div class="n">0${i + 1}</div><b>${t}</b><p>${d}</p></div>`).join('');
+$('faq').innerHTML = FAQS.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+document.title = 'Book Your Cleaning · ' + COMPANY_NAME;
+fetch(API_URL + '/api/health').catch(() => {}); // quietly wakes the Render server while the customer fills the form
+render();
+</script>
+</body>
+</html>
