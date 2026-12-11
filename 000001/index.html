@@ -204,17 +204,15 @@ footer b{font-size:21px;font-weight:700;letter-spacing:.012em;text-rendering:geo
 /* ═══════════════════════════════════════════════════════════
    SETTINGS: edit this block
    ═══════════════════════════════════════════════════════════ */
-const RECEIVER_EMAIL = 'sifonudobong@gmail.com';          // where bookings are emailed
 const COMPANY_NAME   = 'Your Cleaning Co.';
-
 const SITE_ID        = '000001';                    // unique per client folder; must match that folder's dashboard
-const API_URL        = 'https://booking-z8o9.onrender.com';
+
 const SUPABASE_URL   = 'https://qvnkfllktjmbsurykqbq.supabase.co'; // saves each booking for your /dashboard
 const SUPABASE_KEY   = 'sb_publishable_UQ0QYrcrLot-A8oict2G3g_S9BlIzyB';
 
 const TRUST  = [['shield', 'Insured & vetted'], ['drop', 'Supplies included'], ['redo', 'Free rescheduling']]; // [icon, text]
 const HOW    = [['Choose', 'Pick the service, add extras and tell us about your space.'], ['Schedule', 'Select a date and arrival time that suits you.'], ['Relax', 'Our team arrives, cleans, and leaves your space spotless.']];
-const FAQS   = [['What’s included in a clean?', 'Every booking covers the essentials for your chosen service. Add-ons are available for anything extra.'], ['Do I need to be home?', 'Not necessarily. Leave access instructions in the booking and we’ll take care of it.'], ['Can I reschedule?', 'Yes. Just reply to your confirmation or contact us and we’ll find a new time.'], ['How do I get a price?', 'Our team reviews your request and confirms the details and price with you before your visit.']];
+const FAQS   = [['What’s included in a clean?', 'Every booking covers the essentials for your chosen service. Add-ons are available for anything extra.'], ['Do I need to be home?', 'Not necessarily. Leave access instructions in the booking and we’ll take care of it.'], ['Can I reschedule?', 'Yes. Just contact us with your booking reference and we’ll find a new time.'], ['How do I get a price?', 'Our team reviews your request and confirms the details and price with you before your visit.']];
 
 /* icons (24px outline) */
 const P = { home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>', spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>', box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>', office:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>', check:'<path d="M5 12l5 5L20 7"/>', shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>', redo:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', plus:'<path d="M12 5v14M5 12h14"/>', arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' };
@@ -628,32 +626,24 @@ function go(d) { if (d > 0 && !check()) return; const st = steps(); cur = st[Mat
 async function submit() {
   const b = $('submit'); b.disabled = true; b.textContent = 'Sending…'; $('err').textContent = '';
   try {
-    const r = await fetch(API_URL + '/api/book', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(70000),
-      body: JSON.stringify({
-        company: COMPANY_NAME, receiver: RECEIVER_EMAIL,
-        headline: `${Ty().n} (${A.sub}) · ${CLEANS[A.clean][0]}`,
-        when: `${fmtDate(S.date)} · ${S.slot}`,
-        name: S.name, email: S.email, phone: S.phone, website: S.website,
-        sections: sections().map(x => ({ title: x.t, rows: x.rows }))
-      })
-    });
-    const j = await r.json();
-    if (!j.ok) throw new Error((j.errors || ['Something went wrong']).join(', ') + (j.code ? ' (error code: ' + j.code + ')' : ''));
-    done = true; saveBooking(j.ref); render(j.ref); $('book').scrollIntoView({ behavior: 'smooth' });
+    if (S.website) { done = true; return render('CLN-000000'); } // honeypot: bots get a fake success
+    const ref = 'CLN-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+    await saveBooking(ref);
+    done = true; render(ref); $('book').scrollIntoView({ behavior: 'smooth' });
   } catch (e) {
-    $('err').textContent = e.name === 'TimeoutError' ? 'The server took too long to respond. Please try again.' : e instanceof TypeError ? 'Could not reach the server. Please try again in a moment.' : e.message;
+    $('err').textContent = e.name === 'TimeoutError' ? 'This is taking too long. Please try again.' : e instanceof TypeError ? 'Could not connect. Please check your internet and try again.' : e.message;
     b.disabled = false; b.innerHTML = 'Confirm Booking ' + ic('check', 18);
   }
 }
 
-/* keep a copy of every booking in Supabase so it shows on /dashboard (never blocks the customer) */
-function saveBooking(ref) {
-  if (/YOUR_|YOUR-/.test(SUPABASE_URL + SUPABASE_KEY)) return;
-  fetch(SUPABASE_URL + '/rest/v1/bookings', {
-    method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Prefer: 'return=minimal' },
+/* the booking is stored in Supabase and appears on /dashboard */
+async function saveBooking(ref) {
+  if (/YOUR_|YOUR-/.test(SUPABASE_URL + SUPABASE_KEY)) throw new Error('Bookings are not set up yet. Please contact us directly.');
+  const r = await fetch(SUPABASE_URL + '/rest/v1/bookings', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Prefer: 'return=minimal' }, signal: AbortSignal.timeout(20000),
     body: JSON.stringify({ site_id: SITE_ID, ref, name: S.name, email: S.email, phone: S.phone, space: `${Ty().n} (${A.sub})`, address: S.address, clean_type: CLEANS[A.clean][0], booking_date: S.date, start_time: S.slot, frequency: freqTxt(), sections: sections().map(x => ({ title: x.t, rows: x.rows })) })
-  }).catch(() => {});
+  });
+  if (!r.ok) throw new Error('We could not save your booking. Please try again.');
 }
 function ics() {
   const p = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}${String(m % 60).padStart(2, '0')}00`, s = toMin(S.slot), d = S.date.replace(/-/g, '');
@@ -672,10 +662,10 @@ function render(ref) {
   }).join('');
   if (done) {
     $('nav').innerHTML = '';
-    $('stage').innerHTML = `<div class="done"><div class="tick">${ic('check', 40)}</div><h2>You’re booked!</h2><p class="sub">A cleaner will be assigned shortly. You’ll receive a confirmation with their details.</p><div class="ref">${ref}</div>
+    $('stage').innerHTML = `<div class="done"><div class="tick">${ic('check', 40)}</div><h2>You’re booked!</h2><p class="sub">A cleaner will be assigned shortly. Our team will contact you to confirm the details.</p><div class="ref">${ref}</div>
       ${sections().filter(x => ['Space', 'Cleaning', 'Schedule'].includes(x.t)).map(x => `<div class="sec" style="text-align:left"><h4>${x.t}</h4>${x.rows.map(([k, v]) => `<div class="rk"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>`).join('')}
       <div class="acts" style="margin:26px 0 18px"><button class="btn" onclick="ics()">${ic('cal', 18)} Add to Calendar</button><button class="btn ghost" onclick="again()">Book another space</button></div>
-      <p class="sub" style="margin:0">Need to change something? Reply to your confirmation and we’ll sort it out.<br><b style="color:var(--fg)">We’ll take great care of your space.</b></p></div>`;
+      <p class="sub" style="margin:0">Need to change something? Contact us and quote your reference.<br><b style="color:var(--fg)">We’ll take great care of your space.</b></p></div>`;
     return;
   }
   $('stage').innerHTML = views[cur]();
@@ -693,7 +683,6 @@ $('note').innerHTML = ic('info', 18) + '<span>No login needed. Our team confirms
 $('how').innerHTML = HOW.map(([t, d], i) => `<div class="col"><div class="n">0${i + 1}</div><b>${t}</b><p>${d}</p></div>`).join('');
 $('faq').innerHTML = FAQS.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 document.title = 'Book Your Cleaning · ' + COMPANY_NAME;
-fetch(API_URL + '/api/health').catch(() => {}); // quietly wakes the Render server while the customer fills the form
 render();
 </script>
 </body>
