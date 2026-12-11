@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0a'/%3E%3Cpath d='M32 12l5.2 14.3L52 32l-14.8 5.7L32 52l-5.2-14.3L12 32l14.8-5.7z' fill='%23fff'/%3E%3C/svg%3E">
 <title>Book Your Cleaning</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -206,9 +207,10 @@ footer b{font-size:21px;font-weight:700;letter-spacing:.012em;text-rendering:geo
 const RECEIVER_EMAIL = 'sifonudobong@gmail.com';          // where bookings are emailed
 const COMPANY_NAME   = 'Your Cleaning Co.';
 
+const SITE_ID        = '000001';                    // unique per client folder; must match that folder's dashboard
 const API_URL        = 'https://booking-z8o9.onrender.com';
 const SUPABASE_URL   = 'https://qvnkfllktjmbsurykqbq.supabase.co'; // saves each booking for your /dashboard
-const SUPABASE_KEY   = 'sb_publishable_UQ0QYrcrLot-A8oict2G3g_S9BlIzyB';             // publishable key (sb_publishable_…)
+const SUPABASE_KEY   = 'sb_publishable_UQ0QYrcrLot-A8oict2G3g_S9BlIzyB';
 
 const TRUST  = [['shield', 'Insured & vetted'], ['drop', 'Supplies included'], ['redo', 'Free rescheduling']]; // [icon, text]
 const HOW    = [['Choose', 'Pick the service, add extras and tell us about your space.'], ['Schedule', 'Select a date and arrival time that suits you.'], ['Relax', 'Our team arrives, cleans, and leaves your space spotless.']];
@@ -519,9 +521,10 @@ function suggest(v) {
   tmr = setTimeout(async () => {
     try {
       const r = await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&q=' + encodeURIComponent(v))).json();
+      const box = $('sug'); if (!box || v !== S.address) return; // customer moved on or kept typing
       window._sug = r;
-      $('sug').innerHTML = r.length ? `<div class="sug">${r.map((x, i) => `<button onclick="pick(${i})">${esc(x.display_name)}</button>`).join('')}</div>` : '';
-    } catch { $('sug').innerHTML = ''; }
+      box.innerHTML = r.length ? `<div class="sug">${r.map((x, i) => `<button onclick="pick(${i})">${esc(x.display_name)}</button>`).join('')}</div>` : '';
+    } catch { const box = $('sug'); if (box) box.innerHTML = ''; }
   }, 650);
 }
 function pick(i) { const x = window._sug[i]; S.address = x.display_name; S.lat = +x.lat; S.lon = +x.lon; $('addr').value = S.address; $('sug').innerHTML = ''; showMap(); summary(); }
@@ -626,7 +629,7 @@ async function submit() {
   const b = $('submit'); b.disabled = true; b.textContent = 'Sending…'; $('err').textContent = '';
   try {
     const r = await fetch(API_URL + '/api/book', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(70000),
       body: JSON.stringify({
         company: COMPANY_NAME, receiver: RECEIVER_EMAIL,
         headline: `${Ty().n} (${A.sub}) · ${CLEANS[A.clean][0]}`,
@@ -639,7 +642,7 @@ async function submit() {
     if (!j.ok) throw new Error((j.errors || ['Something went wrong']).join(', '));
     done = true; saveBooking(j.ref); render(j.ref); $('book').scrollIntoView({ behavior: 'smooth' });
   } catch (e) {
-    $('err').textContent = e instanceof TypeError ? 'Could not reach the server. Please try again in a moment.' : e.message;
+    $('err').textContent = e.name === 'TimeoutError' ? 'The server took too long to respond. Please try again.' : e instanceof TypeError ? 'Could not reach the server. Please try again in a moment.' : e.message;
     b.disabled = false; b.innerHTML = 'Confirm Booking ' + ic('check', 18);
   }
 }
@@ -649,7 +652,7 @@ function saveBooking(ref) {
   if (/YOUR_|YOUR-/.test(SUPABASE_URL + SUPABASE_KEY)) return;
   fetch(SUPABASE_URL + '/rest/v1/bookings', {
     method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Prefer: 'return=minimal' },
-    body: JSON.stringify({ ref, name: S.name, email: S.email, phone: S.phone, space: `${Ty().n} (${A.sub})`, address: S.address, clean_type: CLEANS[A.clean][0], booking_date: S.date, start_time: S.slot, frequency: freqTxt(), sections: sections().map(x => ({ title: x.t, rows: x.rows })) })
+    body: JSON.stringify({ site_id: SITE_ID, ref, name: S.name, email: S.email, phone: S.phone, space: `${Ty().n} (${A.sub})`, address: S.address, clean_type: CLEANS[A.clean][0], booking_date: S.date, start_time: S.slot, frequency: freqTxt(), sections: sections().map(x => ({ title: x.t, rows: x.rows })) })
   }).catch(() => {});
 }
 function ics() {
