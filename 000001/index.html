@@ -639,7 +639,7 @@ async function submit() {
       })
     });
     const j = await r.json();
-    if (!j.ok) throw new Error((j.errors || ['Something went wrong']).join(', '));
+    if (!j.ok) throw new Error((j.errors || ['Something went wrong']).join(', ') + (j.code ? ' (error code: ' + j.code + ')' : ''));
     done = true; saveBooking(j.ref); render(j.ref); $('book').scrollIntoView({ behavior: 'smooth' });
   } catch (e) {
     $('err').textContent = e.name === 'TimeoutError' ? 'The server took too long to respond. Please try again.' : e instanceof TypeError ? 'Could not reach the server. Please try again in a moment.' : e.message;
