@@ -80,7 +80,7 @@ app.post('/api/book', async (req, res) => {
     res.json({ ok: true, ref });
   } catch (err) {
     console.error('Email failed:', err.code, err.message);
-    res.status(500).json({ ok: false, errors: ['We could not send your booking. Please try again.'] });
+    res.status(500).json({ ok: false, errors: ['We could not send your booking. Please try again.'], code: String(err.code || err.responseCode || 'UNKNOWN') });
   }
 });
 
