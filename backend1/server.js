@@ -5,7 +5,7 @@ const nodemailer = require('nodemailer');
 // ENV VARIABLES (Render → Environment): only these two
 const { GMAIL_USER, GMAIL_APP_PASSWORD, PORT = 3000 } = process.env;
 
-const transporter = nodemailer.createTransport({ service: 'gmail', auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD } });
+const transporter = nodemailer.createTransport({ service: 'gmail', auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD }, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 20000 }); // fail fast instead of hanging
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clean = (s, max = 200) => String(s ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
@@ -79,7 +79,7 @@ app.post('/api/book', async (req, res) => {
     });
     res.json({ ok: true, ref });
   } catch (err) {
-    console.error('Email failed:', err.message);
+    console.error('Email failed:', err.code, err.message);
     res.status(500).json({ ok: false, errors: ['We could not send your booking. Please try again.'] });
   }
 });
@@ -88,4 +88,5 @@ app.listen(PORT, () => {
   const missing = ['GMAIL_USER', 'GMAIL_APP_PASSWORD'].filter(k => !process.env[k]);
   if (missing.length) console.warn(`⚠ Missing env variables: ${missing.join(', ')}`);
   console.log(`Booking API running on port ${PORT}`);
+  transporter.verify().then(() => console.log('✓ Gmail SMTP login works')).catch(e => console.error('✗ Gmail SMTP check failed:', e.code, e.message));
 });
