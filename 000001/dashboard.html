@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0a'/%3E%3Crect x='15' y='17' width='34' height='7' rx='3.5' fill='%23fff'/%3E%3Crect x='15' y='29' width='34' height='7' rx='3.5' fill='%23fff'/%3E%3Crect x='15' y='41' width='20' height='7' rx='3.5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Bookings Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -64,6 +65,7 @@ const SUPABASE_KEY = 'sb_publishable_UQ0QYrcrLot-A8oict2G3g_S9BlIzyB';   // the 
 const COMPANY_NAME = 'Your Cleaning Co.';
 const DASH_USER = 'admin';
 const DASH_PASS = 'admin';
+const SITE_ID = '000001';   // must match SITE_ID in this folder's booking page
 
 let rows = [];
 const $ = id => document.getElementById(id);
@@ -88,7 +90,7 @@ async function load() {
   $('acts').innerHTML = '<button class="btn g" onclick="load()">Refresh</button><button class="btn g" onclick="logout()">Sign out</button>';
   $('app').innerHTML = '<div class="empty">Loading bookings…</div>';
   try {
-    const r = await fetch(SUPABASE_URL + '/rest/v1/bookings?select=*&order=created_at.desc&limit=500', { headers: { apikey: SUPABASE_KEY } });
+    const r = await fetch(SUPABASE_URL + '/rest/v1/bookings?select=*&site_id=eq.' + encodeURIComponent(SITE_ID) + '&order=created_at.desc&limit=500', { headers: { apikey: SUPABASE_KEY } });
     if (!r.ok) throw 0;
     rows = await r.json(); list();
   } catch { $('app').innerHTML = '<div class="empty">Couldn’t load bookings. Check your settings and try Refresh.</div>'; }
